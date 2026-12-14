@@ -11,6 +11,7 @@
   "references": [
     { "path": "../Framework/Signum" },
     { "path": "../Framework/Extensions/Signum.Alerts" },
+    { "path": "../Framework/Extensions/Signum.Authorization.AppGrants" },
     { "path": "../Framework/Extensions/Signum.Authorization.AzureAD" },
     { "path": "../Framework/Extensions/Signum.Authorization.ResetPassword" },
     { "path": "../Framework/Extensions/Signum.Authorization" },

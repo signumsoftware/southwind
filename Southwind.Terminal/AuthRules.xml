@@ -5,12 +5,14 @@
     <Role Name="Standard user" Contains="" />
     <Role Name="Super user" MergeStrategy="Intersection" Contains="" />
     <Role Name="Advanced user" Contains="Standard user" />
+    <Role Name="Customer App" Contains="" Description="Only for AppGrants: the orders and the customer of the Grant's customer, and the product catalog" />
   </Roles>
   <Operations>
     <Role Name="Anonymous" />
     <Role Name="Standard user" />
     <Role Name="Super user" />
     <Role Name="Advanced user" />
+    <Role Name="Customer App" />
   </Operations>
   <Permissions>
     <Role Name="Anonymous" />
@@ -25,6 +27,11 @@
     </Role>
     <Role Name="Super user" />
     <Role Name="Advanced user" />
+    <Role Name="Customer App">
+      <Permission Resource="BasicPermission.AutomaticUpgradeOfOperations" Allowed="True" />
+      <Permission Resource="BasicPermission.AutomaticUpgradeOfProperties" Allowed="True" />
+      <Permission Resource="BasicPermission.AutomaticUpgradeOfQueries" Allowed="True" />
+    </Role>
   </Permissions>
   <Properties>
     <Role Name="Anonymous">
@@ -60,12 +67,14 @@
     <Role Name="Standard user" />
     <Role Name="Super user" />
     <Role Name="Advanced user" />
+    <Role Name="Customer App" />
   </Properties>
   <Queries>
     <Role Name="Anonymous" />
     <Role Name="Standard user" />
     <Role Name="Super user" />
     <Role Name="Advanced user" />
+    <Role Name="Customer App" />
   </Queries>
   <Types>
     <Role Name="Anonymous">
@@ -77,6 +86,7 @@
     <Role Name="Standard user">
       <Type Resource="Alert" Allowed="Write" />
       <Type Resource="AlertType" Allowed="Read" />
+      <Type Resource="App" Allowed="Read" />
       <Type Resource="Case" Allowed="Write" />
       <Type Resource="CaseActivity" Allowed="Write" />
       <Type Resource="CaseActivityExecutedTimer" Allowed="Write" />
@@ -92,6 +102,9 @@
       <Type Resource="Employee" Allowed="Read" />
       <Type Resource="File" Allowed="Read" />
       <Type Resource="FileType" Allowed="Read" />
+      <Type Resource="Grant" Allowed="None">
+        <Condition Name="SouthwindTypeCondition.UserEntities" Allowed="Write" />
+      </Type>
       <Type Resource="Note" Allowed="Write" />
       <Type Resource="NoteType" Allowed="Read" />
       <Type Resource="Order" Allowed="Write" />
@@ -146,6 +159,20 @@
       <Type Resource="UserChartPart" Allowed="Write" />
       <Type Resource="UserQueryPart" Allowed="Write" />
       <Type Resource="ValueUserQueryListPart" Allowed="Write" />
+    </Role>
+    <Role Name="Customer App">
+      <Type Resource="Category" Allowed="Read" />
+      <Type Resource="Company" Allowed="None">
+        <Condition Name="SouthwindTypeCondition.CurrentCustomer" Allowed="Read" />
+      </Type>
+      <Type Resource="Order" Allowed="None">
+        <Condition Name="SouthwindTypeCondition.CurrentCustomer" Allowed="Write" />
+      </Type>
+      <Type Resource="Person" Allowed="None">
+        <Condition Name="SouthwindTypeCondition.CurrentCustomer" Allowed="Read" />
+      </Type>
+      <Type Resource="Product" Allowed="Read" />
+      <Type Resource="Shipper" Allowed="Read" />
     </Role>
   </Types>
 </Auth>

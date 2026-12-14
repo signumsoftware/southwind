@@ -9,6 +9,7 @@ using ModelContextProtocol.Server;
 using Signum.API;
 using Signum.API.Filters;
 using Signum.Authorization;
+using Signum.Authorization.AppGrants;
 using Signum.Basics;
 using Signum.Agent.Skills;
 using Signum.Dynamic;
@@ -44,6 +45,10 @@ public class Program
             .AddJsonOptions(options => options.AddSignumJsonConverters());
         builder.Services.AddSignalR();
         builder.Services.AddSignumValidation();
+
+        // Southwind as OAuth authorization server of the Apps (CLI, MCP clients, third-party web apps) acting on behalf of users
+        builder.Services.AddAppGrantsAuthorizationServer(builder.Configuration.GetValue<string>("AuthTokenEncryptionKey")!,
+            allowHttp: !builder.Environment.EnvironmentName.Equals("production", System.StringComparison.OrdinalIgnoreCase)); //AppGrants
 
         builder.Services.AddCors(options =>
         {
@@ -113,6 +118,7 @@ public class Program
            
 
             app.UseRouting();
+            app.UseAuthentication(); // OpenIddict endpoints of AppGrants
             app.UseCors("HealthCheck");
 
             app.MapControllers();

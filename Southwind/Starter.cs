@@ -5,6 +5,7 @@ using Signum.Agent.Skills;
 using Signum.Alerts;
 using Signum.API;
 using Signum.Authorization;
+using Signum.Authorization.AppGrants;
 using Signum.Authorization.AzureAD;
 using Signum.Authorization.ResetPassword;
 using Signum.Authorization.Rules;
@@ -48,6 +49,7 @@ using Signum.UserQueries;
 using Signum.ViewLog;
 using Signum.Word;
 using Signum.Workflow;
+using Southwind.AppGrants;
 using Southwind.Customers;
 using Southwind.Employees;
 using Southwind.Globals;
@@ -88,6 +90,8 @@ public static partial class Starter
             sb.Schema.Settings.ImplementedByAllPrimaryKeyTypes.Add(typeof(Guid));
 
             MixinDeclarations.Register<OperationLogEntity, DiffLogMixin>();
+            MixinDeclarations.Register<OperationLogEntity, GrantMixin>(); //AppGrants
+            MixinDeclarations.Register<GrantEntity, SouthwindGrantMixin>(); //AppGrants
             MixinDeclarations.Register<EmailMessageEntity, EmailMessagePackageMixin>();
             MixinDeclarations.Register<UserEntity, UserEmployeeMixin>();
             MixinDeclarations.Register<OrderDetailEmbedded, OrderDetailMixin>();
@@ -264,6 +268,8 @@ public static partial class Starter
             PublicLogic.Start(sb);
 
             GlobalsLogic.Start(sb);
+
+            SouthwindAppGrantsLogic.Start(sb); //AppGrants
 
             TypeConditionLogic.Register<OrderEntity>(SouthwindTypeCondition.CurrentEmployee, o => o.Employee.Is(EmployeeEntity.Current));
 

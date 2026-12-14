@@ -849,6 +849,34 @@
 			<RemoveFiles Path="deployToAzureTEST.ps1"/>
 		</Module>
 
+		<Module Name="AppGrants" DependsOn="Auth,ExampleEntities">
+			<RemoveFiles Path="Southwind\AppGrants"/>
+			<RemoveLine Path="Southwind\tsconfig.json" Line="{ &quot;path&quot;: &quot;../Framework/Extensions/Signum.Authorization.AppGrants&quot; },"/>
+			<RemoveLine Path="Southwind\Southwind.csproj" Line="&lt;ProjectReference Include=&quot;..\Framework\Extensions\Signum.Authorization.AppGrants\Signum.Authorization.AppGrants.csproj&quot; />"/>
+			<RemoveProjectReference Path="Framework\Extensions\Signum.Authorization.AppGrants\Signum.Authorization.AppGrants.csproj"/>
+			<RemoveLine Path="Southwind\Starter.cs" Line="using Signum.Authorization.AppGrants;"/>
+			<RemoveLine Path="Southwind\Starter.cs" Line="using Southwind.AppGrants;"/>
+			<RemoveLine Path="Southwind\Starter.cs" Line="MixinDeclarations.Register&lt;OperationLogEntity, GrantMixin>(); //AppGrants"/>
+			<RemoveLine Path="Southwind\Starter.cs" Line="MixinDeclarations.Register&lt;GrantEntity, SouthwindGrantMixin>(); //AppGrants"/>
+			<RemoveLine Path="Southwind\Starter.cs" Line="SouthwindAppGrantsLogic.Start(sb); //AppGrants"/>
+			<RemoveLine Path="Southwind\Globals\ApplicationConfigurationEntity.cs" Line="public static TypeConditionSymbol CurrentCustomer;"/>
+			<RemoveLine Path="Southwind.Server\Program.cs" Line="using Signum.Authorization.AppGrants;"/>
+			<RemoveLine Path="Southwind.Server\Program.cs" From="// Southwind as OAuth authorization server of the Apps" To="//AppGrants"/>
+			<RemoveLine Path="Southwind.Server\Program.cs" Line="app.UseAuthentication(); // OpenIddict endpoints of AppGrants"/>
+			<RemoveLine Path="Southwind\MainAdmin.tsx" Line="import { SouthwindAppGrantsClient } from &quot;./AppGrants/SouthwindAppGrantsClient&quot;"/>
+			<RemoveLine Path="Southwind\MainAdmin.tsx" Line="SouthwindAppGrantsClient.start({ routes });"/>
+			<RemoveLine Path="Southwind\Globals\GlobalsClient.tsx" Line="import { SearchValueLine } from &apos;@framework/Search&apos;"/>
+			<RemoveLine Path="Southwind\Globals\GlobalsClient.tsx" Line="import { GrantEntity } from &apos;@extensions/Signum.Authorization.AppGrants/Signum.Authorization.AppGrants&apos;"/>
+			<RemoveLine Path="Southwind\Globals\GlobalsClient.tsx" From="/*AppGrants*/...(" To="/*AppGrants*/"/>
+			<RemoveLine Path="Southwind.Terminal\AuthRules.xml" Line="&lt;Role Name=&quot;Customer App&quot; Contains=&quot;&quot; Description=&quot;Only for AppGrants: the orders and the customer of the Grant&apos;s customer, and the product catalog&quot; />"/>
+			<RemoveLine Path="Southwind.Terminal\AuthRules.xml" Line="&lt;Role Name=&quot;Customer App&quot; />"/>
+			<!-- Twice: the Permissions and the Types of the Customer App role -->
+			<RemoveLine Path="Southwind.Terminal\AuthRules.xml" From="&lt;Role Name=&quot;Customer App&quot;>" To="&lt;/Role>"/>
+			<RemoveLine Path="Southwind.Terminal\AuthRules.xml" From="&lt;Role Name=&quot;Customer App&quot;>" To="&lt;/Role>"/>
+			<RemoveLine Path="Southwind.Terminal\AuthRules.xml" Line="&lt;Type Resource=&quot;App&quot; Allowed=&quot;Read&quot; />"/>
+			<RemoveLine Path="Southwind.Terminal\AuthRules.xml" From="&lt;Type Resource=&quot;Grant&quot; Allowed=&quot;None&quot;>" To="&lt;/Type>"/>
+		</Module>
+
 		<Module Name="Bicep">
 			<RemoveFiles Path="azure-container-registry.bicep"/>
 			<RemoveFiles Path="azure-main-sqls-postgres.bicep" />

@@ -24,6 +24,7 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\Framework\Extensions\Signum.Alerts\Signum.Alerts.csproj" />
+		<ProjectReference Include="..\Framework\Extensions\Signum.Authorization.AppGrants\Signum.Authorization.AppGrants.csproj" />
 		<ProjectReference Include="..\Framework\Extensions\Signum.Authorization.AzureAD\Signum.Authorization.AzureAD.csproj" />
 		<ProjectReference Include="..\Framework\Extensions\Signum.Authorization.ResetPassword\Signum.Authorization.ResetPassword.csproj" />
 		<ProjectReference Include="..\Framework\Extensions\Signum.Authorization\Signum.Authorization.csproj" />

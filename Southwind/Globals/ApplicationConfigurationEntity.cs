@@ -70,6 +70,7 @@ public static class SouthwindTypeCondition
     public static TypeConditionSymbol UserEntities;
     public static TypeConditionSymbol RoleEntities;
     public static TypeConditionSymbol CurrentEmployee;
+    public static TypeConditionSymbol CurrentCustomer;
 }
 
 public class FoldersConfigurationEmbedded : EmbeddedEntity
