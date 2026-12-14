@@ -231,3 +231,4 @@ Upgrade_20261023_UpdateNugets
 Upgrade_20261106_ApplyAuthRulesInsteadOfScript
 Upgrade_20261112_UpdateNugets
 Upgrade_20261113_UpdateNugets
+Upgrade_20261119_Dotnet11
