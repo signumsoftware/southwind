@@ -27,7 +27,7 @@
     </Role>
     <Role Name="Super user" />
     <Role Name="Advanced user" />
-    <Role Name="Customer App">
+    <Role Name="Customer App"><!--permissions-->
       <Permission Resource="BasicPermission.AutomaticUpgradeOfOperations" Allowed="True" />
       <Permission Resource="BasicPermission.AutomaticUpgradeOfProperties" Allowed="True" />
       <Permission Resource="BasicPermission.AutomaticUpgradeOfQueries" Allowed="True" />
@@ -160,7 +160,7 @@
       <Type Resource="UserQueryPart" Allowed="Write" />
       <Type Resource="ValueUserQueryListPart" Allowed="Write" />
     </Role>
-    <Role Name="Customer App">
+    <Role Name="Customer App"><!--types-->
       <Type Resource="Category" Allowed="Read" />
       <Type Resource="Company" Allowed="None">
         <Condition Name="SouthwindTypeCondition.CurrentCustomer" Allowed="Read" />

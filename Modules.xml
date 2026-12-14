@@ -870,9 +870,8 @@
 			<RemoveLine Path="Southwind\Globals\GlobalsClient.tsx" From="/*AppGrants*/...(" To="/*AppGrants*/"/>
 			<RemoveLine Path="Southwind.Terminal\AuthRules.xml" Line="&lt;Role Name=&quot;Customer App&quot; Contains=&quot;&quot; Description=&quot;Only for AppGrants: the orders and the customer of the Grant&apos;s customer, and the product catalog&quot; />"/>
 			<RemoveLine Path="Southwind.Terminal\AuthRules.xml" Line="&lt;Role Name=&quot;Customer App&quot; />"/>
-			<!-- Twice: the Permissions and the Types of the Customer App role -->
-			<RemoveLine Path="Southwind.Terminal\AuthRules.xml" From="&lt;Role Name=&quot;Customer App&quot;>" To="&lt;/Role>"/>
-			<RemoveLine Path="Southwind.Terminal\AuthRules.xml" From="&lt;Role Name=&quot;Customer App&quot;>" To="&lt;/Role>"/>
+			<RemoveLine Path="Southwind.Terminal\AuthRules.xml" From="&lt;Role Name=&quot;Customer App&quot;>&lt;!--permissions-->" To="&lt;/Role>"/>
+			<RemoveLine Path="Southwind.Terminal\AuthRules.xml" From="&lt;Role Name=&quot;Customer App&quot;>&lt;!--types-->" To="&lt;/Role>"/>
 			<RemoveLine Path="Southwind.Terminal\AuthRules.xml" Line="&lt;Type Resource=&quot;App&quot; Allowed=&quot;Read&quot; />"/>
 			<RemoveLine Path="Southwind.Terminal\AuthRules.xml" From="&lt;Type Resource=&quot;Grant&quot; Allowed=&quot;None&quot;>" To="&lt;/Type>"/>
 		</Module>
