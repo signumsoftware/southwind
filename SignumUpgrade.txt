@@ -232,3 +232,4 @@ Upgrade_20261106_ApplyAuthRulesInsteadOfScript
 Upgrade_20261112_UpdateNugets
 Upgrade_20261113_UpdateNugets
 Upgrade_20261119_Dotnet11
+Upgrade_20261119_MSBuildTask_TSGenerator
