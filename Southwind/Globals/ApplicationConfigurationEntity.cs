@@ -45,15 +45,15 @@ public class ApplicationConfigurationEntity : Entity
 public class TranslationConfigurationEmbedded : EmbeddedEntity
 {
     [Description("Azure Cognitive Service API Key")]
-    [StringLengthValidator(Max = 300), FileNameValidator]
+    [StringLengthValidator(Max = 300), FileNameValidator(allowPaths: false)]
     public string? AzureCognitiveServicesAPIKey { get; set; }
 
     [Description("Azure Cognitive Service Region")]
-    [StringLengthValidator(Max = 300), FileNameValidator]
+    [StringLengthValidator(Max = 300), FileNameValidator(allowPaths: false)]
     public string? AzureCognitiveServicesRegion { get; set; }
 
     [Description("DeepL API Key")]
-    [StringLengthValidator(Max = 300), FileNameValidator]
+    [StringLengthValidator(Max = 300), FileNameValidator(allowPaths: false)]
     public string? DeepLAPIKey { get; set; }
 }
 
@@ -75,35 +75,35 @@ public static class SouthwindTypeCondition
 public class FoldersConfigurationEmbedded : EmbeddedEntity
 {
     /*Predictor*/
-    [StringLengthValidator(Max = 300), FileNameValidator]
+    [StringLengthValidator(Max = 300), FileNameValidator(allowPaths: true)]
     public string PredictorModelFolder { get; set; }
 
     /*Dashboard*/
-    [StringLengthValidator(Max = 300), FileNameValidator]
+    [StringLengthValidator(Max = 300), FileNameValidator(allowPaths: true)]
     public string CachedQueryFolder { get; set; }
 
     /*Exceptions*/
-    [StringLengthValidator(Max = 300), FileNameValidator]
+    [StringLengthValidator(Max = 300), FileNameValidator(allowPaths: true)]
     public string ExceptionsFolder { get; set; }
 
     /*OperationLog*/
-    [StringLengthValidator(Max = 300), FileNameValidator]
+    [StringLengthValidator(Max = 300), FileNameValidator(allowPaths: true)]
     public string OperationLogFolder { get; set; }
 
     /*ViewLog*/
-    [StringLengthValidator(Max = 300), FileNameValidator]
+    [StringLengthValidator(Max = 300), FileNameValidator(allowPaths: true)]
     public string ViewLogFolder { get; set; }
 
     /*EmailMessage*/
-    [StringLengthValidator(Max = 300), FileNameValidator]
+    [StringLengthValidator(Max = 300), FileNameValidator(allowPaths: true)]
     public string EmailMessageFolder { get; set; }
 
     /*RestLog*/
-    [StringLengthValidator(Max = 300), FileNameValidator]
+    [StringLengthValidator(Max = 300), FileNameValidator(allowPaths: true)]
     public string RestLogFolder { get; set; }
 
     /*Help*/
-    [StringLengthValidator(Max = 300), FileNameValidator]
+    [StringLengthValidator(Max = 300), FileNameValidator(allowPaths: true)]
     public string HelpImagesFolder { get; set; }
 }
 
