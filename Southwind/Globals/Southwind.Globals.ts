@@ -66,6 +66,7 @@ export namespace SouthwindTypeCondition {
   export const UserEntities : Rules.TypeConditionSymbol = registerSymbol("TypeCondition", "SouthwindTypeCondition.UserEntities");
   export const RoleEntities : Rules.TypeConditionSymbol = registerSymbol("TypeCondition", "SouthwindTypeCondition.RoleEntities");
   export const CurrentEmployee : Rules.TypeConditionSymbol = registerSymbol("TypeCondition", "SouthwindTypeCondition.CurrentEmployee");
+  export const CurrentCustomer : Rules.TypeConditionSymbol = registerSymbol("TypeCondition", "SouthwindTypeCondition.CurrentCustomer");
 }
 
 export const TranslationConfigurationEmbedded: Type<TranslationConfigurationEmbedded> = new Type<TranslationConfigurationEmbedded>("TranslationConfigurationEmbedded");

@@ -10,6 +10,7 @@ import { ExceptionClient } from "@framework/Exceptions/ExceptionClient"
 import { ChangeLogClient } from "@framework/Basics/ChangeLogClient"
 import { VisualTipClient } from "@framework/Basics/VisualTipClient"
 import { AuthAdminClient } from "@extensions/Signum.Authorization/AuthAdminClient"
+import { SouthwindAppGrantsClient } from "./AppGrants/SouthwindAppGrantsClient"
 import { AzureADClient } from "@extensions/Signum.Authorization.AzureAD/AzureADClient"
 import { UserQueryClient } from "@extensions/Signum.UserQueries/UserQueryClient"
 import { OmniboxClient } from "@extensions/Signum.Omnibox/OmniboxClient"
@@ -68,6 +69,7 @@ export function startFull(routes: RouteObject[]) : void {
   QuickLinkClient.start();
 
   AuthAdminClient.start({ routes, types: true, properties: true, operations: true, queries: true, permissions: true });
+  SouthwindAppGrantsClient.start({ routes });
   ActiveDirectoryClient.start({ routes, inviteUsers: false });
   AzureADClient.start({ routes, adGroups: false, profilePhotos: false });
 

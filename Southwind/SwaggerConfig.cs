@@ -29,7 +29,7 @@ public class ErrorResponsesOperationFilter : IOperationFilter
             operation.Responses![((int)code).ToString()] = new OpenApiResponse
             {
                 Description = code.ToString(),
-                Content = new Dictionary<string, OpenApiMediaType>
+                Content = new Dictionary<string, IOpenApiMediaType>
                 {
                     ["application/json"] = new OpenApiMediaType
                     {
