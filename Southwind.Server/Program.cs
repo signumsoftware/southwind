@@ -58,9 +58,6 @@ public class Program
             });
         });
 
-        //builder.Services.AddMcpServer().WithSignumSkill(new IntroductionSkill()
-        //    .WithSubSkill(SkillActivation.Eager, new OrdersSkill().Register()));
-
         //https://docs.microsoft.com/en-us/aspnet/core/tutorials/getting-started-with-swashbuckle?view=aspnetcore-2.1&tabs=visual-studio%2Cvisual-studio-xml
         SwaggerConfig.ConfigureSwaggerService(builder);
         
@@ -68,9 +65,7 @@ public class Program
 
        
 
-        builder.Services.AddMcpServer()
-            .WithSignumSkill(SouthwindAgentUseCases.MCP
-        ); //MCP
+        builder.Services.AddAgentMcpServer(SouthwindAgentUseCases.MCP); //MCP
 
         var app = builder.Build();
 
@@ -128,20 +123,8 @@ public class Program
                 constraints: new { url = new NoAPIContraint() },
                 defaults: new { controller = "Home", action = "Index" });
 
-            var gr = app.MapGroup("/mcp-server");
-            gr.AddEndpointFilter(async (context, next) =>
-            {
-                var result = RestApiKeyServer.ApiKeyAuthenticator(context.HttpContext);
-                if (result?.UserWithClaims == null)
-                    throw new AuthenticationException("No authentication information found!");
-
-                context.HttpContext.Items[SignumAuthenticationFilter.Signum_User_Holder_Key] = result.UserWithClaims;
-                using (UserHolder.UserSession(result.UserWithClaims))
-                {
-                    return await next(context);
-                }
-            });
-            gr.MapMcp();
+            // The MCP server: OAuth through App Grants (a token issued for /api/mcp only), no API keys
+            app.MapAgentMcpServer(SouthwindAgentUseCases.MCP); //MCP
         }
 
         SignumInitializeFilterAttribute.InitializeDatabase = () =>

@@ -229,26 +229,26 @@ public static partial class Starter
             CurrentServerContextSkill.UrlLeft = () => Configuration.Value.Email.UrlLeft;
             AgentLogic.Start(sb, () =>
                 new IntroductionSkill()
-                .WithSubSkill(SkillActivation.Eager, new AutocompleteSkill())
-                .WithSubSkill(SkillActivation.Eager, new SearchSkill { InlineQueryName = { typeof(OrderEntity), CustomerQuery.Customer, typeof(ProductEntity), typeof(EmployeeEntity), typeof(CategoryEntity) } })
-                .WithSubSkill(SkillActivation.Eager, new RetrieveSkill())
-                .WithSubSkill(SkillActivation.Eager, new OperationSkill())
-                .WithSubSkill(SkillActivation.Eager, new CurrentServerContextSkill())
-                .WithSubSkill(SkillActivation.Eager, new EntityUrlSkill())
-                .WithSubSkill(SkillActivation.Eager, new GetUIContextSkill())
-                .WithSubSkill(SkillActivation.Eager, new ConfirmUISkill())
-                .WithSubSkill(SkillActivation.Lazy, new ChartSkill())
+                .WithSubSkill(SkillInstructions.Inline, new AutocompleteSkill())
+                .WithSubSkill(SkillInstructions.Inline, new SearchSkill { InlineQueryName = { typeof(OrderEntity), CustomerQuery.Customer, typeof(ProductEntity), typeof(EmployeeEntity), typeof(CategoryEntity) } })
+                .WithSubSkill(SkillInstructions.Inline, new RetrieveSkill())
+                .WithSubSkill(SkillInstructions.Inline, new OperationSkill())
+                .WithSubSkill(SkillInstructions.Inline, new CurrentServerContextSkill())
+                .WithSubSkill(SkillInstructions.Inline, new EntityUrlSkill())
+                .WithSubSkill(SkillInstructions.Inline, new GetUIContextSkill())
+                .WithSubSkill(SkillInstructions.Inline, new ConfirmUISkill())
+                .WithSubSkill(SkillInstructions.OnDemand, new ChartSkill())
             ); //Chatbot
 
             AgentLogic.RegisterAgent(SouthwindAgentUseCases.MCP, () =>
             new IntroductionSkill()
-               .WithSubSkill(SkillActivation.Lazy, new AutocompleteSkill())
-               .WithSubSkill(SkillActivation.Lazy, new SearchSkill())
-               .WithSubSkill(SkillActivation.Lazy, new RetrieveSkill())
-               .WithSubSkill(SkillActivation.Lazy, new OperationSkill())
-               .WithSubSkill(SkillActivation.Lazy, new CurrentServerContextSkill())
-               .WithSubSkill(SkillActivation.Lazy, new EntityUrlSkill())
-               .WithSubSkill(SkillActivation.Lazy, new ChartSkill())
+               .WithSubSkill(SkillInstructions.OnDemand, new AutocompleteSkill())
+               .WithSubSkill(SkillInstructions.OnDemand, new SearchSkill())
+               .WithSubSkill(SkillInstructions.OnDemand, new RetrieveSkill())
+               .WithSubSkill(SkillInstructions.OnDemand, new OperationSkill())
+               .WithSubSkill(SkillInstructions.OnDemand, new CurrentServerContextSkill())
+               .WithSubSkill(SkillInstructions.OnDemand, new EntityUrlSkill())
+               .WithSubSkill(SkillInstructions.OnDemand, new ChartSkill())
             ); //MCP
 
             ProfilerLogic.Start(sb,

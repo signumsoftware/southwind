@@ -18,14 +18,13 @@ import { ModelConverterSymbol } from '@extensions/Signum.Templating/Signum.Templ
 import { ThemeSelector } from './ThemeSelector'
 import { ThemeModeSelector } from '@framework/Components/ThemeModeSelector'
 import { LinkButton } from '@framework/Basics/LinkButton'
-import MessageModal from '@framework/Modals/MessageModal'
-import CopyButton from '@framework/Components/CopyButton'
 
 const ToolbarRenderer = React.lazy(() => import("@extensions/Signum.Toolbar/Renderers/ToolbarRenderer"));
 const OmniboxAutocomplete = React.lazy(() => import('@extensions/Signum.Omnibox/OmniboxAutocomplete'));
 const ChangeLogViewer = React.lazy(() => import('@framework/Basics/ChangeLogViewer'));
 const AlertDropdown = React.lazy(() => import("@extensions/Signum.Alerts/AlertDropdown"));
 const ChatButton = React.lazy(() => import("@extensions/Signum.Agent/ChatbotButton"));
+const McpLink = React.lazy(() => import("@extensions/Signum.Agent/McpLink"));
 
 export default function Layout(): React.JSX.Element {
 
@@ -61,28 +60,9 @@ export default function Layout(): React.JSX.Element {
 
   function handleSwaggerClick(e: React.MouseEvent<any>) {
     e.preventDefault();
-    import("@extensions/Signum.Rest/RestApiKeyClient")
-      .then(file => file.RestApiKeyClient.API.getCurrentRestApiKey())
-      .then(key => { window.location.assign(AppContext.toAbsoluteUrl("/swagger/index.html?apiKey=" + (key || ""))); });
+    // No key in the URL: the Swagger UI sends it in the X-ApiKey header, from its Authorize dialog
+    window.location.assign(AppContext.toAbsoluteUrl("/swagger/index.html"));
   } //Swagger
-
-  function handleMcpClick(e: React.MouseEvent<any>) {
-    e.preventDefault();
-    import("@extensions/Signum.Rest/RestApiKeyClient")
-      .then(file => file.RestApiKeyClient.API.getCurrentRestApiKey())
-      .then(key => {
-        const mcpUrl = window.location.origin + AppContext.toAbsoluteUrl("/mcp-server?apiKey=" + (key || ""));
-        return MessageModal.show({
-          title: "MCP",
-          buttons: "ok",
-          message:
-            <div className="d-flex align-items-start gap-2">
-              <code className="mb-0 text-break">{mcpUrl}</code>
-              <CopyButton getText={() => mcpUrl} title="Copy MCP URL">Copy</CopyButton>
-            </div>
-        });
-      });
-  } //MCP
 
   const hasUser = Boolean(AuthClient.currentUser());
 
@@ -138,7 +118,7 @@ export default function Layout(): React.JSX.Element {
                 </Nav.Item> /*Swagger*/}
                 
                 {hasUser && /*MCP*/<Nav.Item>
-                  <LinkButton className="nav-link" onClick={handleMcpClick} title="MCP Server URL">&nbsp; MCP</LinkButton>
+                  <React.Suspense fallback={null}><McpLink /></React.Suspense>
                 </Nav.Item> /*MCP*/}
 
                 {!hasUser && <CultureDropdown />}

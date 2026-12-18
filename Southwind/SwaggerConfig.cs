@@ -61,17 +61,11 @@ public static class SwaggerConfig
                 Description = @"Welcome to the Southwind API, which allows you to seamlessly integrate Southwind with your application.
 
 ### <a name=""authentication""></a> Authentication
-This API is secured by an API Key.The API Key has either to be sent in the `X-ApiKey` HTTP Header:
+This API is secured by an API Key. The API Key has to be sent in the `X-ApiKey` HTTP Header, never in the URL:
 
 ```
 GET http://localhost/Southwind/api/resource
 X-ApiKey: YOUR_API_KEY
-```
-
-or as the `apiKey` query parameter:
-
-```
-GET http://localhost/Southwind/api/resource?apiKey=YOUR_API_KEY
 ```",
             });
 

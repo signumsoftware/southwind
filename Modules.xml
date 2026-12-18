@@ -726,9 +726,9 @@
 			<RemoveLine Path="Southwind\Starter.cs" From="AgentLogic.RegisterAgent(SouthwindAgentUseCases.MCP, () =>" To="); //MCP"/>
 
           <RemoveLine Path="Southwind.Server\Program.cs" Line="builder.Logging.AddProvider(new MCPExceptionLoggerProvider());"/>
-         <RemoveLine Path="Southwind.Server\Program.cs" From="builder.Services.AddMcpServer()" To="); //MCP"/>
-			<RemoveLine Path="Southwind.Server\Program.cs" From="var gr = app.MapGroup(&quot;/mcp-server&quot;);" To="gr.MapMcp();"/>
-			<RemoveLine Path="Southwind.Server\Southwind.Server.csproj" Line="&lt;PackageReference Include=&quot;ModelContextProtocol.AspNetCore&quot; Version=&quot;1.1.0&quot; />"/>
+         <RemoveLine Path="Southwind.Server\Program.cs" Line="builder.Services.AddAgentMcpServer(SouthwindAgentUseCases.MCP); //MCP"/>
+			<RemoveLine Path="Southwind.Server\Program.cs" From="// The MCP server: OAuth through App Grants" To="app.MapAgentMcpServer(SouthwindAgentUseCases.MCP); //MCP"/>
+			<RemoveLine Path="Southwind.Server\Southwind.Server.csproj" Line="&lt;PackageReference Include=&quot;ModelContextProtocol.AspNetCore&quot; Version=&quot;2.5.0&quot; />"/>
 
 			<RemoveLine Path="Southwind\MainAdmin.tsx" Line="import { ChatbotClient } from &quot;@extensions/Signum.Agent/ChatbotClient&quot;"/>
 			<RemoveLine Path="Southwind\MainAdmin.tsx" Line="import { AgentClient } from &quot;@extensions/Signum.Agent/AgentClient&quot;"/>
@@ -741,9 +741,7 @@
 
 			<RemoveLine Path="Southwind\Layout.tsx" Line="const ChatButton = React.lazy(() => import(&quot;@extensions/Signum.Agent/ChatbotButton&quot;));"/>
 			<RemoveLine Path="Southwind\Layout.tsx" Line="{hasUser &amp;&amp; &lt;React.Suspense fallback={null}>&lt;ChatButton />&lt;/React.Suspense>}"/>
-			<RemoveLine Path="Southwind\Layout.tsx" Line="import MessageModal from '@framework/Modals/MessageModal'"/>
-			<RemoveLine Path="Southwind\Layout.tsx" Line="import CopyButton from '@framework/Components/CopyButton'"/>
-			<RemoveLine Path="Southwind\Layout.tsx" From="function handleMcpClick(e: React.MouseEvent&lt;any>) {" To="} //MCP"/>
+			<RemoveLine Path="Southwind\Layout.tsx" Line="const McpLink = React.lazy(() => import(&quot;@extensions/Signum.Agent/McpLink&quot;));"/>
 			<RemoveLine Path="Southwind\Layout.tsx" From="{hasUser &amp;&amp; /*MCP*/&lt;Nav.Item>" To="&lt;/Nav.Item> /*MCP*/}"/>
 
 			<RemoveLine Path="Southwind\Globals\ApplicationConfigurationEntity.cs" Line="using Signum.Agent;"/>
