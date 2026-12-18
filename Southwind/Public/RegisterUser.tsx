@@ -55,7 +55,7 @@ function RegisterUserCard(p: { reportsToEmployeeId: string }) {
       <div className="card-body">
         <h2 className="card-title">{RegisterUserMessage.UserRegistered.niceToString()}</h2>
         <p className="card-text">{RegisterUserMessage.User0HasBeenRegisteredSuccessfully.niceToString().formatHtml(<strong>{registerUser.eMail}</strong>)}</p>
-        <p className="card-text"><Link to={AppContext.toAbsoluteUrl("/auth/login")}>{RegisterUserMessage.GoToLoginPage.niceToString()}</Link></p>
+        <p className="card-text"><Link to="/auth/login">{RegisterUserMessage.GoToLoginPage.niceToString()}</Link></p>
       </div>
     );
   }
