@@ -36,6 +36,7 @@ public class Program
     {
         var builder = WebApplication.CreateBuilder(args);
         builder.Configuration.AddUserSecrets(typeof(Program).Assembly);
+        builder.Configuration.AddUserSecretsPerEnvironment<Program>(builder.Environment.EnvironmentName, optional: true);
         builder.Services.AddResponseCompression();
         
         builder.Services

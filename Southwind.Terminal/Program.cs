@@ -38,6 +38,7 @@ class Program
                     .AddJsonFile("appsettings.json")
                     .AddJsonFile($"appsettings.{env}.json", true)
                     .AddUserSecrets<Program>(optional: true)
+                    .AddUserSecretsPerEnvironment<Program>(env, optional: true)
                     .Build();
 
                 DynamicLogic.CodeGenDirectory = @"..\..\..\..\Southwind.Server\CodeGen";
