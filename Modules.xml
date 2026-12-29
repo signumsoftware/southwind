@@ -491,6 +491,8 @@
 		<Module Name="Auth_ResetPasswordRequest" DependsOn="Auth,Mailing">
 			<RemoveLine Path="Southwind\Starter.cs" Line="ResetPasswordRequestLogic.Start(sb);"/>
 			<RemoveLine Path="Southwind\Starter.cs" Line="using Signum.Authorization.ResetPassword;"/>
+			<RemoveLine Path="Southwind\MainPublic.tsx" Line="import { ResetPasswordClient } from &quot;@extensions/Signum.Authorization.ResetPassword/ResetPasswordClient&quot;"/>
+			<RemoveLine Path="Southwind\MainPublic.tsx" Line="ResetPasswordClient.startPublic({ routes });"/>
 			<RemoveLine Path="Southwind\tsconfig.json" Line="{ &quot;path&quot;: &quot;../Framework/Extensions/Signum.Authorization.ResetPassword&quot; },"/>
 			<RemoveLine Path="Southwind\Southwind.csproj" Line="&lt;ProjectReference Include=&quot;..\Framework\Extensions\Signum.Authorization.ResetPassword\Signum.Authorization.ResetPassword.csproj&quot; />"/>
 			<RemoveProjectReference Path="Framework\Extensions\Signum.Authorization.ResetPassword\Signum.Authorization.ResetPassword.csproj"/>
