@@ -13,6 +13,7 @@
     { "path": "../Framework/Extensions/Signum.Alerts" },
     { "path": "../Framework/Extensions/Signum.Authorization.AppGrants" },
     { "path": "../Framework/Extensions/Signum.Authorization.AzureAD" },
+    { "path": "../Framework/Extensions/Signum.Authorization.Passkey" },
     { "path": "../Framework/Extensions/Signum.Authorization.ResetPassword" },
     { "path": "../Framework/Extensions/Signum.Authorization" },
     { "path": "../Framework/Extensions/Signum.Caching" },

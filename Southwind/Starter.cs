@@ -7,6 +7,7 @@ using Signum.API;
 using Signum.Authorization;
 using Signum.Authorization.AppGrants;
 using Signum.Authorization.AzureAD;
+using Signum.Authorization.Passkey;
 using Signum.Authorization.ResetPassword;
 using Signum.Authorization.Rules;
 using Signum.Authorization.SessionLog;
@@ -167,6 +168,7 @@ public static partial class Starter
             AuthLogic.StartAllModules(sb, () => Starter.Configuration.Value.AuthTokens);
             AzureADLogic.Start(sb, adGroupsAndQueries: true, deactivateUsersTask: true);
             ResetPasswordRequestLogic.Start(sb);
+            PasskeyLogic.Start(sb);
             UserTicketLogic.Start(sb);
             SessionLogLogic.Start(sb);
             TypeConditionLogic.RegisterCompile<UserEntity>(SouthwindTypeCondition.UserEntities, u => u.Is(UserEntity.Current));

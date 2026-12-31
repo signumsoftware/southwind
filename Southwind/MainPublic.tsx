@@ -19,6 +19,7 @@ import ErrorModal from "@framework/Modals/ErrorModal"
 
 import { AuthClient } from "@extensions/Signum.Authorization/AuthClient"
 import { ResetPasswordClient } from "@extensions/Signum.Authorization.ResetPassword/ResetPasswordClient"
+import { PasskeyClient } from "@extensions/Signum.Authorization.Passkey/PasskeyClient"
 import { CultureClient } from "@framework/Basics/CultureClient"
 
 
@@ -84,6 +85,7 @@ async function reload() : Promise<boolean> {
   routes.push({ path: "/publicCatalog", element: <PublicCatalog /> });
   AuthClient.startPublic({ routes, userTicket: true, notifyLogout: true });
   ResetPasswordClient.startPublic({ routes });
+  PasskeyClient.startPublic({ routes, suggestAfterPasswordLogin: true });
   PublicClient.startPublic({ routes });
 
   const isFull = Boolean(AuthClient.currentUser()) && AuthClient.currentUser().userName != "Anonymous"; //true;

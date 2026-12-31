@@ -2,6 +2,7 @@ import * as React from 'react'
 import { Link, Outlet } from 'react-router-dom'
 import LoginDropdown from '@extensions/Signum.Authorization/Login/LoginDropdown'
 import { AuthClient } from '@extensions/Signum.Authorization/AuthClient'
+import { PasskeyMenuItem } from '@extensions/Signum.Authorization.Passkey/PasskeyClient'
 import * as AppContext from "@framework/AppContext"
 import { GlobalModalContainer } from "@framework/Modals"
 import Notify from "@framework/Frames/Notify"
@@ -133,7 +134,10 @@ export default function Layout(): React.JSX.Element {
                 />
                 <LoginDropdown
                   changePasswordVisible={AuthClient.getAuthenticationType() != "azureAD"}
-                  extraMenuItems={u => hasUser && <CultureDropdownMenuItem />}
+                  extraMenuItems={u => hasUser && <>
+                    <PasskeyMenuItem />
+                    <CultureDropdownMenuItem />
+                  </>}
                 />{/*LoginDropdown*/}
               </div>
             </nav>

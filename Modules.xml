@@ -482,7 +482,7 @@
 			<RemoveLine Path="Southwind\Products\CategoryEntity.cs" Line="[Translatable] //Localize categoryName column" DependsOn="ExampleEntities"/>
 			<RemoveLine Path="Southwind\Products\CategoryEntity.cs" Line="[Translatable] //Localize description column" DependsOn="ExampleEntities"/>
 			<RemoveLine Path="Southwind\Layout.tsx" Line="{!hasUser &amp;&amp; &lt;CultureDropdown />}"/>
-			<RemoveLine Path="Southwind\Layout.tsx" Line="extraMenuItems={u => hasUser &amp;&amp; &lt;CultureDropdownMenuItem />}"/>
+			<RemoveLine Path="Southwind\Layout.tsx" Line="&lt;CultureDropdownMenuItem />"/>
 			<RemoveLine Path="Southwind\tsconfig.json" Line="{ &quot;path&quot;: &quot;../Framework/Extensions/Signum.Translation&quot; },"/>
 			<RemoveLine Path="Southwind\Southwind.csproj" Line="&lt;ProjectReference Include=&quot;..\Framework\Extensions\Signum.Translation\Signum.Translation.csproj&quot; />"/>
 			<RemoveProjectReference Path="Framework\Extensions\Signum.Translation\Signum.Translation.csproj"/>
@@ -496,6 +496,19 @@
 			<RemoveLine Path="Southwind\tsconfig.json" Line="{ &quot;path&quot;: &quot;../Framework/Extensions/Signum.Authorization.ResetPassword&quot; },"/>
 			<RemoveLine Path="Southwind\Southwind.csproj" Line="&lt;ProjectReference Include=&quot;..\Framework\Extensions\Signum.Authorization.ResetPassword\Signum.Authorization.ResetPassword.csproj&quot; />"/>
 			<RemoveProjectReference Path="Framework\Extensions\Signum.Authorization.ResetPassword\Signum.Authorization.ResetPassword.csproj"/>
+		</Module>
+		<Module Name="Auth_Passkey" DependsOn="Auth">
+			<RemoveLine Path="Southwind\Starter.cs" Line="PasskeyLogic.Start(sb);"/>
+			<RemoveLine Path="Southwind\Starter.cs" Line="using Signum.Authorization.Passkey;"/>
+			<RemoveLine Path="Southwind\MainPublic.tsx" Line="import { PasskeyClient } from &quot;@extensions/Signum.Authorization.Passkey/PasskeyClient&quot;"/>
+			<RemoveLine Path="Southwind\MainPublic.tsx" Line="PasskeyClient.startPublic({ routes, suggestAfterPasswordLogin: true });"/>
+			<RemoveLine Path="Southwind\MainAdmin.tsx" Line="import { PasskeyAdminClient } from &quot;@extensions/Signum.Authorization.Passkey/PasskeyAdminClient&quot;"/>
+			<RemoveLine Path="Southwind\MainAdmin.tsx" Line="PasskeyAdminClient.start({ routes });"/>
+			<RemoveLine Path="Southwind\Layout.tsx" Line="import { PasskeyMenuItem } from '@extensions/Signum.Authorization.Passkey/PasskeyClient'"/>
+			<RemoveLine Path="Southwind\Layout.tsx" Line="&lt;PasskeyMenuItem />"/>
+			<RemoveLine Path="Southwind\tsconfig.json" Line="{ &quot;path&quot;: &quot;../Framework/Extensions/Signum.Authorization.Passkey&quot; },"/>
+			<RemoveLine Path="Southwind\Southwind.csproj" Line="&lt;ProjectReference Include=&quot;..\Framework\Extensions\Signum.Authorization.Passkey\Signum.Authorization.Passkey.csproj&quot; />"/>
+			<RemoveProjectReference Path="Framework\Extensions\Signum.Authorization.Passkey\Signum.Authorization.Passkey.csproj"/>
 		</Module>
 
 		<Module Name="Auth_UserTicket" DependsOn="Auth">
