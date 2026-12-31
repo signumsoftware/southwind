@@ -252,6 +252,7 @@ public static partial class Starter
                .WithSubSkill(SkillInstructions.OnDemand, new EntityUrlSkill())
                .WithSubSkill(SkillInstructions.OnDemand, new ChartSkill())
             ); //MCP
+            PermissionLogic.RegisterTypes(typeof(SouthwindPermission)); //McpPermission
 
             ProfilerLogic.Start(sb,
                 timeTracker: true,

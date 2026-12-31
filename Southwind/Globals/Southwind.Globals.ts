@@ -5,6 +5,7 @@
 import { MessageKey, QueryKey, Type, EnumType, registerSymbol } from '../../Framework/Signum/React/Reflection'
 import * as Entities from '../../Framework/Signum/React/Signum.Entities'
 import * as Operations from '../../Framework/Signum/React/Signum.Operations'
+import * as Basics from '../../Framework/Signum/React/Signum.Basics'
 import * as Mailing from '../../Framework/Extensions/Signum.Mailing/Signum.Mailing'
 import * as Agent from '../../Framework/Extensions/Signum.Agent/Signum.Agent'
 import * as SMS from '../../Framework/Extensions/Signum.SMS/Signum.SMS'
@@ -60,6 +61,10 @@ export interface FoldersConfigurationEmbedded extends Entities.EmbeddedEntity {
 
 export namespace SouthwindAgentUseCases {
   export const MCP : Agent.AgentSymbol = registerSymbol("Agent", "SouthwindAgentUseCases.MCP");
+}
+
+export namespace SouthwindPermission {
+  export const UseMcpServer : Basics.PermissionSymbol = registerSymbol("Permission", "SouthwindPermission.UseMcpServer");
 }
 
 export namespace SouthwindTypeCondition {

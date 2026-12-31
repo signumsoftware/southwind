@@ -125,7 +125,7 @@ public class Program
                 defaults: new { controller = "Home", action = "Index" });
 
             // The MCP server: OAuth through App Grants (a token issued for /api/mcp only), no API keys
-            app.MapAgentMcpServer(SouthwindAgentUseCases.MCP); //MCP
+            app.MapAgentMcpServer(SouthwindAgentUseCases.MCP, new AgentMcpServer.Options { Permission = SouthwindPermission.UseMcpServer }); //MCP
         }
 
         SignumInitializeFilterAttribute.InitializeDatabase = () =>

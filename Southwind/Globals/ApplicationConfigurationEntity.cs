@@ -123,3 +123,9 @@ public static class SouthwindAgentUseCases
 {
     public static AgentSymbol MCP;
 }
+
+[AutoInit] //McpPermission
+public static class SouthwindPermission
+{
+    public static PermissionSymbol UseMcpServer;
+} //McpPermission

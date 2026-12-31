@@ -19,6 +19,7 @@ import { ModelConverterSymbol } from '@extensions/Signum.Templating/Signum.Templ
 import { ThemeSelector } from './ThemeSelector'
 import { ThemeModeSelector } from '@framework/Components/ThemeModeSelector'
 import { LinkButton } from '@framework/Basics/LinkButton'
+import { SouthwindPermission } from './Globals/Southwind.Globals'
 
 const ToolbarRenderer = React.lazy(() => import("@extensions/Signum.Toolbar/Renderers/ToolbarRenderer"));
 const OmniboxAutocomplete = React.lazy(() => import('@extensions/Signum.Omnibox/OmniboxAutocomplete'));
@@ -118,7 +119,7 @@ export default function Layout(): React.JSX.Element {
                   <LinkButton className="nav-link" onClick={handleSwaggerClick} title="Swagger API Documentation">&nbsp; API</LinkButton>
                 </Nav.Item> /*Swagger*/}
                 
-                {hasUser && /*MCP*/<Nav.Item>
+                {hasUser && AppContext.isPermissionAuthorized(SouthwindPermission.UseMcpServer) && /*MCP*/<Nav.Item>
                   <React.Suspense fallback={null}><McpLink /></React.Suspense>
                 </Nav.Item> /*MCP*/}
 
